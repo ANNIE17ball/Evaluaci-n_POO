@@ -54,10 +54,13 @@ function pacienteNormal() {
 
     let result = agregarNormal(resultadoInput);
 
-    for (let i = 0; i < lista; i++) {
-        resultado.innerHTML = `<li>${result}</li><br>`;
+    let listaHTML = `<ol>`;
+    for (let i = 0; i < lista.length; i++) {
+        listaHTML += `<li>${lista[i]}</li>`
     }
+    listaHTML = `</ol>`;
 
+    resultado.innerHTML = listaHTML;
     input.value = "";
     container.classList.remove("d-none");
 }
