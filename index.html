@@ -20,7 +20,7 @@
 <body>
     <header class="p-3 bg-color5 mb-3">
         <div class="container-fluid d-flex justify-content-center"">
-            <span class=" mb-0 fs-1 pirata-font text-color1 "></span>
+            <span class=" mb-0 fs-1 pirata-font text-color1 ">Motor Lógico del Portal Municipal</span>
         </div>
     </header>
 
@@ -56,8 +56,8 @@
                     <div class="card border-color2 bg-color3" style="width: 18rem;">
                         <div class="card-body">
                             <h5 class="card-title text-color2 pirata-font">Fila de Vacunación</h5>
-                            <a href="#" class="btn bg-color2 hover-bg-color4 text-color1 ink-font" id="btnNormal" onclick="agregarFila()">Normal</a>
-                            <a href="#" class="btn bg-color2 hover-bg-color4 text-color1 ink-font" id="btnUrgencia" onclick="agregarFila()">Urgencia</a>
+                            <a href="#" class="btn bg-color2 hover-bg-color4 text-color1 ink-font" onclick="pacienteNormal()">Normal</a>
+                            <a href="#" class="btn bg-color2 hover-bg-color4 text-color1 ink-font" onclick="pacienteUrgente()">Urgencia</a>
                             <!-- input -->
                             <div class="input-group my-3">
                                 <span class="input-group-text bg-color2 text-color1"
@@ -70,7 +70,9 @@
                             <!-- mostrar resultado -->
                             <div id="resultado2" class="d-none bg-color2 p-3 rounded">
                                 <h6 class="text-color3 pirata-font">resultado:</h6>
-                                <div id="pantalla2" class="text-color3 ink-font"></div>
+                                <ol id="pantalla2" class="text-color3 ink-font">
+                                    
+                                </ol>
                             </div>
                         </div>
                     </div>
