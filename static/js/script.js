@@ -1,76 +1,116 @@
+// Verificador de conexión JS 
 console.log(`funciona...༄.°`)
 
-// 1. Módulo de Tesorería: Pago de Permisos (Cálculos y Retorno)
-// El vecino ingresa el monto de su permiso de circulación para saber cuánto pagará tras el descuento municipal.
-// Lógica: Si el monto es mayor a $70.000, el descuento es del 15%. Si es menor, es del 5%.
-// Regla: La Función Principal debe mostrar el total a pagar con un signo de peso ($).
 
-function mayor(numero) {  //funcion secundaria para conseguir el 85%
+
+// 1. Módulo de Tesorería: Pago de Permisos (Cálculos y Retorno)
+
+// Función secundaria para conseguir el 85% (Parte lógica principal)
+function mayor(numero) {
     return numero * 0.85;
 };
 
-function menor(numero) { //funcion secundaria para conseguir el 95%
+// Función secundaria para conseguir el 95% (Parte lógica principal)
+function menor(numero) {
     return numero * 0.95;
 };
 
-//funcion principal para ingresar los montos del vecino
+// Función principal para ingresar los montos del vecino (Variables, conexiones y lógica secundaria)
 function monto() {
-    const container = document.getElementById(`resultado1`); // <-- Obtenemos el elemento con el id resultado1
-    const resultado = document.getElementById(`pantalla1`); // <-- Obtenemos el elemento con el id pantalla1
-    const input = document.getElementById(`val1`); // <-- Obtenemos el elemento con el id val1
-    let monto_vecino = parseInt(input.value); // <-- Guardamos el valor numerico del input
+    const container = document.getElementById(`resultado1`);
+    const resultado = document.getElementById(`pantalla1`);
+    const input = document.getElementById(`val1`);
+    let monto_vecino = parseInt(input.value);
 
-    if (monto_vecino == "" || isNaN(monto_vecino)) { // <-- En caso de que el input este vacio mostrara un error
+    if (monto_vecino == "" || isNaN(monto_vecino)) {
         resultado.textContent = `Por favor ingresar monto valido`;
-    } else { // <-- Si el input no esta vacio pasara al siquiente comparador
-        if (monto_vecino > 70000) { // <-- Si el monto ingresado es mayor a 7000
+    } else {
+        if (monto_vecino > 70000) {
             let mas = mayor(monto_vecino);
             resultado.textContent = `El monto total a pagar es $${mas}`;
-        } else if (monto_vecino <= 70000) { // <-- Si el monto ingresado es meenor o igual a 70000
+        } else if (monto_vecino <= 70000) {
             let menos = menor(monto_vecino);
             resultado.textContent = `El monto total a pagar es $${menos}`;
         }
     }
 
-    container.classList.remove(`d-none`); // <-- Removemos la "inbisivilidad" del contenedor y lo volvemos visible
-    document.getElementById(`val1`).value = ""; // <-- Limpiamos el valor que quedo en el input
+    container.classList.remove(`d-none`);
+    document.getElementById(`val1`).value = "";
 };
+
+
 
 // 2. Módulo de Salud: Fila de Vacunación (Arreglos y Prioridad)
 
-let lista = ["mateo", "sofía", "lucian"]; // <-- Lista a la que se agregan los pacientes
+// Variable "lista", donde se guardaran los pacientes
+let lista = [];
 
-// Funcion principal para agregar pacientes normales
+// Función secundaria para agregar pacientes normales (Parte lógica principal)
 function agregarNormal(paciente) {
-    lista.push(paciente)
-    return lista
-}
+    lista.push(paciente);
+    return lista;
+};
 
+// Función principal para agregar pacientes normales (Variables, conexiones y lógica secundaria)
 function pacienteNormal() {
     const container = document.getElementById(`resultado2`);
     const resultado = document.getElementById(`pantalla2`);
     const input = document.getElementById(`val2`);
     let resultadoInput = input.value;
 
-    let result = agregarNormal(resultadoInput);
+    if (resultadoInput == "") {
+        resultado.innerHTML = "Por favor ingresar valores válidos";
+    } else {
+        let result = agregarNormal(resultadoInput);
 
-    let listaHTML = `<ol>`;
-    for (let i = 0; i < lista.length; i++) {
-        listaHTML += `<li>${lista[i]}</li>`
+        let listaHTML = `<ol>`;
+        for (let i = 0; i < lista.length; i++) {
+            listaHTML += `<li>${lista[i]}</li>`
+        }
+        listaHTML += `</ol>`;
+
+        resultado.innerHTML = listaHTML;
     }
-    listaHTML = `</ol>`;
 
-    resultado.innerHTML = listaHTML;
     input.value = "";
     container.classList.remove("d-none");
-}
+};
+
+// Función secundaria para agregar pacientes urgentes (Parte lógica principal)
+function agregarUrgente(paciente) {
+    lista.unshift(paciente);
+    return lista;
+};
+
+// Función principal para agregar pacientes urgentes (Variables, conexiones y lógica secundaria)
+function pacienteUrgente() {
+    const container = document.getElementById(`resultado2`);
+    const resultado = document.getElementById(`pantalla2`);
+    const input = document.getElementById(`val2`);
+    let resultadoInput = input.value;
+
+    if (resultadoInput == "") {
+        resultado.innerHTML = "Por favor ingresar valores válidos";
+    } else {
+        let result = agregarUrgente(resultadoInput);
+
+        let listaHTML = `<ol>`;
+        for (let i = 0; i < lista.length; i++) {
+            listaHTML += `<li>${lista[i]}</li>`
+        }
+        listaHTML += `</ol>`;
+
+        resultado.innerHTML = listaHTML;
+    }
+    input.value = "";
+    container.classList.remove("d-none");
+};
 
 
-/* Módulo de Subsidios: Buscador de Beneficiarios (Ciclos e If)
-Verificar si un RUT o nombre está en el listado de entrega de beneficios.
-Lógica: Tener un arreglo con al menos 6 nombres. Usar un ciclo for para buscar si el dato ingresado existe en la lista.
-Regla: La función debe devolver "Beneficiario Verificado" o "No registrado".
- */
+
+// 3. Módulo de Subsidios: Buscador de Beneficiarios (Ciclos e If)
+
+// Matríz con arreglos de las personas y su RUT
 let beneficiarios = [
     ["maria", "44.987.456-0"],
     ["pedro", "89.537.638-1"],
@@ -80,20 +120,24 @@ let beneficiarios = [
     ["susan", "98.342.615-7"]
 ];
 
-function verficar(persona) {
+// Función secundaria para verificar si se encuentra la persona (Parte lógica principal)
+function verificar(persona) {
     let nombre = persona.toLowerCase();
+
     for (let i = 0; i < beneficiarios.length; i++) {
+
         for (let e = 0; e < beneficiarios[i].length; e++) {
             console.log(beneficiarios[i][e]);
             if (beneficiarios[i][e] == nombre) {
                 return `Beneficiario Verificado`;
-            } else {
-                return `No registrado`;
             }
         }
     }
-}
 
+    return `No registrado`;
+};
+
+// Funcion principal para ingresar el nombre o RUT de la persona (Variables, conexiones y lógica secundaria)
 function subsidio() {
     console.log(beneficiarios);
     const container = document.getElementById(`resultado3`);
@@ -101,11 +145,11 @@ function subsidio() {
     const input = document.getElementById(`val3`);
 
     if (input.value == "") {
-        resultado.textContent = `Por favor ingresar valor valido`;
+        resultado.textContent = `Por favor ingresar valor válido`;
     } else {
-        let beneficio = verficar(input.value);
+        let beneficio = verificar(input.value);
         resultado.textContent = beneficio;
     }
     container.classList.remove(`d-none`);
     document.getElementById(`val3`).value = "";
-}
+};

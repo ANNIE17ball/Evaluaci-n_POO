@@ -11,13 +11,16 @@
 }
 
 :root {
-    --color1: #546745;  /* Ebony */
-    --color2: #F7F6E3;  /* Old Lace */
-    --color3: #4E351E;  /* Café Noir */
-    --color4: #6C5234;  /* Coffee */
-    --color5: #AFA386;  /* Grullo */
+    --color1: #3f2a52;  /* Ebony */
+    --color2: #75619D;  /* Old Lace */
+    --color3: #beaedb;  /* Café Noir */
+    --color4: #e6eff7;  /* Coffee */
+    --color5: #3a2d34;  /* Grullo */
 }
 
+body {
+    background-color: var(--color4);
+}
 
 /* Background colors */
 .bg-color1 { background-color: var(--color1); }
